@@ -16,11 +16,3 @@ jobs:
         run: |
           printf '%s' '${{ inputs.script_b64 }}' | base64 -d > /tmp/decom-step.sh
           bash /tmp/decom-step.sh
-      - name: transfer artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: decom-transfer
-          path: /tmp/decom-transfer/
-          if-no-files-found: ignore
-          retention-days: 3
