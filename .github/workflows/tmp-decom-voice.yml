@@ -1,0 +1,18 @@
+name: tmp-decom-voice
+on:
+  workflow_dispatch:
+    inputs:
+      script_b64:
+        description: base64 bash script to run on oracle-voice
+        required: true
+        type: string
+jobs:
+  decom:
+    runs-on: [self-hosted, oracle, voice]
+    timeout-minutes: 55
+    steps:
+      - name: decom step
+        shell: bash
+        run: |
+          printf '%s' '${{ inputs.script_b64 }}' | base64 -d > /tmp/decom-step.sh
+          bash /tmp/decom-step.sh
