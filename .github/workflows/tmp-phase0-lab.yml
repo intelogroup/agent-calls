@@ -1,0 +1,20 @@
+name: tmp-phase0-lab
+on:
+  workflow_dispatch:
+    inputs:
+      script_b64:
+        description: base64 bash script to run on oracle-voice
+        required: true
+        type: string
+jobs:
+  lab:
+    runs-on: [self-hosted, oracle, voice]
+    timeout-minutes: 55
+    steps:
+      - name: phase0 step
+        shell: bash
+        env:
+          PHASE0_NEON_URI: ${{ secrets.PHASE0_NEON_URI }}
+        run: |
+          printf '%s' '${{ inputs.script_b64 }}' | base64 -d > /tmp/phase0-step.sh
+          bash /tmp/phase0-step.sh
